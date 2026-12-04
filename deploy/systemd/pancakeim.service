@@ -1,0 +1,16 @@
+[Unit]
+Description=PancakeIM Laravel Rust Server (REST + WebSocket + Local AI Agent Hub)
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pancakeim/apps/backend
+ExecStart=/opt/pancakeim/apps/backend/target/release/pancakeim-backend serve --host 127.0.0.1 --port 9000
+Restart=always
+RestartSec=2
+LimitNOFILE=65535
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=multi-user.target

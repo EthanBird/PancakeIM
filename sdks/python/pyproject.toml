@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pancake-agent"
+version = "0.1.0"
+description = "PancakeIM Local AI Agent SDK (Socket Mode & Telegram-style Long Polling)"
+requires-python = ">=3.10"
+dependencies = [
+    "websockets>=12.0",
+    "httpx>=0.27.0",
+]

@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --surface-app: #eceef2;
+  --surface-canvas: #ffffff;
+  --surface-sidebar: rgba(245, 245, 247, 0.82);
+  --surface-floating: rgba(255, 255, 255, 0.82);
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f5f5f7;
+  --surface-hover: rgba(0, 0, 0, 0.045);
+  --surface-active: rgba(0, 122, 255, 0.12);
+  --surface-bubble-self: #007aff;
+  --surface-bubble-other: #e9e9eb;
+  --surface-bubble-bot: #f5f5f7;
+
+  --label-primary: rgba(0, 0, 0, 0.88);
+  --label-secondary: rgba(0, 0, 0, 0.56);
+  --label-tertiary: rgba(0, 0, 0, 0.34);
+  --label-on-accent: #ffffff;
+
+  --separator: rgba(0, 0, 0, 0.08);
+  --separator-strong: rgba(0, 0, 0, 0.14);
+
+  --accent-blue: #007aff;
+  --accent-indigo: #5856d6;
+  --accent-purple: #af52de;
+  --accent-green: #34c759;
+  --accent-orange: #ff9500;
+  --accent-red: #ff3b30;
+
+  --shadow-sheet: 0 24px 64px -16px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --shadow-popover: 0 12px 32px -8px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --shadow-composer: 0 8px 28px -8px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-app: #141416;
+  --surface-canvas: #1c1c1e;
+  --surface-sidebar: rgba(34, 34, 37, 0.82);
+  --surface-floating: rgba(40, 40, 44, 0.82);
+  --surface-elevated: #2c2c2e;
+  --surface-subtle: #242426;
+  --surface-hover: rgba(255, 255, 255, 0.065);
+  --surface-active: rgba(10, 132, 255, 0.20);
+  --surface-bubble-self: #0a84ff;
+  --surface-bubble-other: #2c2c2e;
+  --surface-bubble-bot: #242428;
+
+  --label-primary: rgba(255, 255, 255, 0.92);
+  --label-secondary: rgba(255, 255, 255, 0.58);
+  --label-tertiary: rgba(255, 255, 255, 0.34);
+  --label-on-accent: #ffffff;
+
+  --separator: rgba(255, 255, 255, 0.09);
+  --separator-strong: rgba(255, 255, 255, 0.16);
+
+  --accent-blue: #0a84ff;
+  --accent-indigo: #5e5ce6;
+  --accent-purple: #bf5af2;
+  --accent-green: #30d158;
+  --accent-orange: #ff9f0a;
+  --accent-red: #ff453a;
+
+  --shadow-sheet: 0 28px 72px -12px rgba(0, 0, 0, 0.65), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --shadow-popover: 0 14px 36px -8px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --shadow-composer: 0 10px 30px -8px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--surface-canvas);
+  color: var(--label-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.font-mono-apple {
+  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple Vibrancy / Frosted Glass Materials */
+.apple-sidebar {
+  background: var(--surface-sidebar);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+.apple-floating {
+  background: var(--surface-floating);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.apple-sheet {
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-sheet);
+  border-radius: 18px;
+}
+
+.apple-popover {
+  background: var(--surface-floating);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: var(--shadow-popover);
+  border-radius: 14px;
+}
+
+/* Apple Tactile Press & Spring Easing */
+.apple-press {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, opacity 0.15s ease;
+}
+.apple-press:active {
+  transform: scale(0.965);
+}
+
+/* Subtle Apple Intelligence Streaming Aura */
+@keyframes aiAuraShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.ai-streaming-aura {
+  position: relative;
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--surface-bubble-bot), var(--surface-bubble-bot)),
+    linear-gradient(125deg, #5e5ce6, #bf5af2, #ff375f, #ff9f0a, #0a84ff);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 260% 260%;
+  animation: aiAuraShift 3.6s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-streaming-aura {
+    animation: none;
+  }
+}
+
+/* Clean macOS Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background: var(--separator-strong);
+}
+
+/* Markdown Prose Inside Bubbles */
+.pk-markdown {
+  line-height: 1.55;
+  word-break: break-word;
+}
+.pk-markdown p {
+  margin: 0.25rem 0;
+}
+.pk-markdown p:first-child {
+  margin-top: 0;
+}
+.pk-markdown p:last-child {
+  margin-bottom: 0;
+}
+.pk-markdown ul,
+.pk-markdown ol {
+  margin: 0.35rem 0;
+  padding-left: 1.25rem;
+}
+.pk-markdown ul {
+  list-style: disc;
+}
+.pk-markdown ol {
+  list-style: decimal;
+}
+.pk-markdown code {
+  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.16);
+}
+.pk-markdown pre {
+  margin: 0.5rem 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: #161618;
+  color: #f2f2f7;
+  overflow-x: auto;
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+}
+.pk-markdown pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.pk-markdown blockquote {
+  margin: 0.4rem 0;
+  padding-left: 0.75rem;
+  border-left: 2.5px solid var(--accent-blue);
+  opacity: 0.85;
+}
+.pk-markdown a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pk-markdown-self a {
+  color: #ffffff;
+}
+.pk-markdown-self code {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Sheet / Modal Spring Transitions */
+.sheet-enter-active,
+.sheet-leave-active {
+  transition: opacity 0.2s ease;
+}
+.sheet-enter-active .sheet-card,
+.sheet-leave-active .sheet-card {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.sheet-enter-from,
+.sheet-leave-to {
+  opacity: 0;
+}
+.sheet-enter-from .sheet-card,
+.sheet-leave-to .sheet-card {
+  transform: translateY(24px) scale(0.97);
+  opacity: 0;
+}
+
+@media (max-width: 639px) {
+  .apple-sheet-mobile {
+    border-radius: 22px 22px 0 0 !important;
+    max-height: 90dvh !important;
+  }
+  .sheet-enter-from .sheet-card,
+  .sheet-leave-to .sheet-card {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+}

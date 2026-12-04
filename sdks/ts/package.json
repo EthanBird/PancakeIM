@@ -1,0 +1,7 @@
+{
+  "name": "pancake-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PancakeIM Local AI Agent SDK for Node.js / TypeScript (Socket Mode & Telegram-style API)",
+  "main": "./src/index.ts"
+}
